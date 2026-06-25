@@ -1,0 +1,48 @@
+erDiagram
+    usuario ||--|| perfil_nutricional : tiene
+    usuario ||--o{ registro_consumo : registra
+    categoria_alimento ||--o{ alimento : clasifica
+    alimento ||--o{ registro_consumo : consumido_en
+
+    usuario {
+        int id_usuario PK
+        varchar nombre
+        varchar correo
+        varchar contrasena
+        date fecha_registro
+    }
+    perfil_nutricional {
+        int id_perfil PK
+        int id_usuario FK
+        int edad
+        varchar sexo
+        decimal peso_kg
+        decimal altura_cm
+        varchar nivel_actividad
+        varchar objetivo
+        int calorias_objetivo
+    }
+    categoria_alimento {
+        int id_categoria PK
+        varchar nombre_categoria
+        varchar descripcion
+    }
+    alimento {
+        int id_alimento PK
+        int id_categoria FK
+        varchar nombre_alimento
+        decimal porcion_gramos
+        decimal calorias
+        decimal proteinas
+        decimal carbohidratos
+        decimal grasas
+    }
+    registro_consumo {
+        int id_registro PK
+        int id_usuario FK
+        int id_alimento FK
+        date fecha_consumo
+        varchar tipo_comida
+        decimal cantidad_gramos
+        varchar observacion
+    }
